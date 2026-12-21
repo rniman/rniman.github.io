@@ -1,21 +1,27 @@
+---
+interface Props { version: string }
+const { version } = Astro.props;
+---
 <div class="prose">
-  <h2>노이즈와 패턴을 게임용 텍스처로</h2>
-  <p>Material Forge는 Seed와 생성 설정을 조절해 절차적 텍스처를 만드는 브라우저 도구입니다. 기존 Noise Forge에서 이름을 변경했으며, 실행 파일명은 호환성을 위해 <code>noise_forge.html</code>을 유지합니다.</p>
-  <p>현재는 노이즈·패턴으로 Height를 만들고 Normal·AO 등의 맵을 생성할 수 있습니다. 재질 선택, Base Color·Roughness 생성과 3D 미리보기는 향후 구현 예정입니다.</p>
-  <h2>주요 기능</h2>
-  <section><h3>노이즈와 패턴 생성</h3><p>Perlin, Worley, Domain Warp 등의 노이즈와 Brick, Checker, Hexagon 등의 패턴을 제공합니다. Seed와 세부 설정으로 결과를 조절합니다.</p></section>
-  <section><h3>합성과 보정</h3><p>두 레이어와 8가지 블렌드 모드로 결과를 합성하고 Levels, Blur, Sharpen 등의 필터를 적용합니다. Seamless 옵션과 2×2 타일 미리보기로 반복 결과를 확인합니다.</p></section>
-  <section><h3>맵 출력과 채널 패킹</h3><p>Height, Normal, AO, Curvature, Edge, Color Ramp를 출력합니다. RGBA 채널별로 맵이나 상수를 지정할 수 있으며, 256~2048px PNG와 선택 맵·설정 ZIP 내보내기를 지원합니다.</p></section>
-  <section><h3>작업 저장과 복원</h3><p>프로젝트 JSON으로 설정을 저장하고 복원합니다. 프리셋과 최대 100단계 Undo/Redo를 지원하며, 사용자 프리셋은 브라우저 저장소에 보관됩니다.</p></section>
-  <h2>실행 방법</h2>
-  <p>저장소에서 배포 HTML을 내려받아 브라우저로 실행합니다. HTML 이용에는 Node.js나 npm 설치가 필요하지 않습니다.</p>
+  <p><a href={`https://github.com/rniman/material-forge/releases/tag/${version}`}>{version} 릴리스 ↗</a> · 내려받은 <code>material_forge.html</code>을 브라우저에서 열면 바로 시작할 수 있습니다.</p>
+  <figure>
+    <img src={`https://raw.githubusercontent.com/rniman/material-forge/${version}/docs/images/showcase/workspace.png`} alt="Material Forge에서 청록 유광 모자이크의 타일 수와 줄눈 폭을 조절하는 패널과 구 형태의 3D 미리보기" />
+    <figcaption>청록 유광 모자이크를 구에 입힌 모습입니다. 구를 드래그하면 타일 표면의 반사광을 확인할 수 있습니다.</figcaption>
+  </figure>
+  <h2>모자이크 타일로 시작하기</h2>
   <ol>
-    <li>저장소의 <code>noise_forge.html</code>을 내려받아 브라우저에서 엽니다.</li>
-    <li>Source Type을 선택하고 Scale·Seed·세부 설정을 조절합니다.</li>
-    <li>Output Map과 타일 미리보기로 결과를 확인합니다.</li>
-    <li>PNG 또는 ZIP으로 결과를 내보내고, 이어서 작업하려면 프로젝트 JSON을 저장합니다.</li>
+    <li><strong>재질 제작 → 타일 → 청록 유광 모자이크</strong>를 선택하고 줄눈 폭을 바꿔 보세요.</li>
+    <li><strong>3D 재질</strong>에서 형태를 구로, 반복 횟수를 2로 설정해 무늬가 이어지는 부분을 살펴보세요.</li>
+    <li><strong>2D 맵 → Normal → 현재 맵 PNG</strong>를 누르면 줄눈의 굴곡을 담은 노멀 맵이 저장됩니다.</li>
   </ol>
-  <h2>구현 구성</h2>
-  <p>React와 JavaScript 생성 알고리즘, Canvas 2D 출력을 사용합니다. 생성·PNG 인코딩·ZIP 처리는 Web Worker가 담당하며, 빌드 시 라이브러리와 Worker 코드를 단일 HTML에 포함합니다.</p>
-  <p class="page-footnote">기능과 실행 조건은 <a href="https://github.com/rniman/material-forge#readme">공개 저장소 README</a>를 기준으로 정리했습니다.</p>
+  <h2>같은 무늬에서 맵 5종 만들기</h2>
+  <p>타일 배치와 줄눈 위치를 공유하는 Base Color, Height, Normal, Roughness, AO를 생성합니다. AO는 높이에서 추정하며, 미리보기의 조명과 회전은 출력에 영향을 주지 않습니다.</p>
+  <p>여러 맵이 필요하면 <strong>내보내기</strong>에서 해상도(256~2048px)와 맵을 선택해 ZIP으로 저장하세요. ORM이나 Unity HDRP Mask Map 형식으로 채널을 묶을 수도 있습니다.</p>
+  <p><a href={`https://github.com/rniman/material-forge/blob/${version}/docs/SHOWCASE.md`}>재질 예제와 프로젝트 파일 보기 ↗</a></p>
 </div>
+<style>
+  figure { margin: 28px 0; }
+  img { display: block; width: 100%; }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  .prose { word-break: keep-all; }
+</style>
