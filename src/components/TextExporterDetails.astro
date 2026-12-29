@@ -1,30 +1,34 @@
 ---
-import { tools } from '../data/tools';
-const tool = tools.find(tool => tool.slug === 'text-exporter')!;
+interface Props { version: string; sourceUrl: string }
+const { version, sourceUrl } = Astro.props;
+const files = `${sourceUrl}/blob/${version}`;
 ---
-    <div class="prose">
-      <h2>고정 문장을 게임 UI 텍스처로</h2>
-      <p>메뉴나 안내 문구처럼 미리 정해진 문장을 이미지로 만들어 게임에서 사용할 수 있습니다. WinForms GUI에서 글꼴과 문장을 편집하고 Python·Pillow로 아틀라스를 생성합니다. 문장 ID를 유지하면 텍스트를 수정하거나 번역한 뒤에도 같은 ID로 결과를 찾을 수 있습니다.</p>
-      <p>DirectX 12 프로젝트에서 텍스트를 표시하기 위해 만든 도구입니다. 출력물은 PNG와 JSON이므로 다른 엔진이나 그래픽스 API에서도 활용할 수 있습니다. 사용하는 환경에 맞게 JSON을 읽고 UV 좌표와 알파 블렌딩 설정을 적용하면 됩니다.</p>
-      <h2>주요 기능</h2>
-      {tool.features.map(feature => <section><h3>{feature.title}</h3><p>{feature.text}</p></section>)}
-      <h2>실행 방법</h2>
-      <p>Windows와 Python 3.10 이상이 필요합니다. <code>python</code> 명령으로 Python을 실행할 수 있어야 하며, 최초 Pillow 설치에는 인터넷 연결이 필요합니다. 저장소를 내려받아 로컬에서 실행하는 도구입니다.</p>
-      <ol>
-        <li>저장소의 <code>run.bat</code>을 실행합니다. 처음 실행하면 Pillow 의존성을 설치합니다.</li>
-        <li>폰트와 출력 폴더를 선택하고 표에 ID와 문장을 입력합니다.</li>
-        <li><strong>미리보기 + 검사</strong>로 페이지와 입력 오류를 확인합니다.</li>
-        <li><strong>PNG + JSON 생성</strong>으로 결과를 저장합니다.</li>
-      </ol>
-      <h2>출력과 게임 연동</h2>
-      <ul>
-        <li><code>atlas_N.png</code>: 투명 RGBA8 텍스처 페이지</li>
-        <li><code>atlas.json</code>: 문장 ID별 페이지 번호, UV, 논리 크기와 렌더링 설정</li>
-        <li><code>sprites/ID.png</code>: 개별 문장 PNG 옵션을 켰을 때 생성되는 이미지</li>
-      </ul>
-      <p>게임에서는 ID로 문장 정보를 찾고, <code>texture_index</code>의 텍스처와 좌측 상단을 원점으로 하는 UV를 사용해 사각형을 그립니다. 품질 배율을 높여도 화면상의 크기는 <code>logical_width</code>와 <code>logical_height</code>로 유지할 수 있습니다. 블렌드 설정은 선택한 알파 방식에 맞춰 적용합니다.</p>
-      <p><a href={`${tool.sourceUrl}/tree/HEAD/output/example`}>저장소의 PNG·JSON 출력 예제 보기 ↗</a></p>
-      <h2>구현 구성</h2>
-      <p>PowerShell GUI, GUI가 호출하는 Python CLI, 검사·배치·이미지 생성을 담당하는 생성 엔진으로 구성됩니다. 소스 코드와 문서는 MIT 라이선스이며, 기본 제공 폰트에는 각각 SIL Open Font License 1.1이 적용됩니다.</p>
-      <p class="page-footnote">기능과 실행 조건은 <a href={`${tool.sourceUrl}#readme`}>공개 저장소 README</a>를 기준으로 정리했습니다.</p>
-    </div>
+<div class="prose">
+  <p><a href={`${sourceUrl}/releases/tag/${version}`}>{version} 릴리스 ↗</a> · Windows와 Python 3.10 이상이 필요합니다. Pillow가 없으면 첫 실행 때 인터넷으로 설치합니다. <a href={`${files}/docs/troubleshooting.md`}>설치 안내 ↗</a></p>
+  <figure>
+    <img
+      src={`https://raw.githubusercontent.com/rniman/TextExporter/${version}/docs/screenshots/preview.png`}
+      width="1000" height="510"
+      alt="게임 시작, 환경 설정, 게임 종료가 한 줄에 배치된 아틀라스에서 환경 설정의 UV 경계와 6px 패딩을 확인하는 화면"
+    />
+    <figcaption>메뉴 문구 세 개를 한 장에 배치한 모습입니다. 분홍색 테두리는 ‘환경 설정’이 차지하는 영역입니다.</figcaption>
+  </figure>
+  <h2>예제 문장으로 시작하기</h2>
+  <ol>
+    <li>ZIP을 새 폴더에 모두 풀고 <code>run.bat</code>을 실행하세요.</li>
+    <li>두 번째 행에서 ‘환경 설정’을 선택하고 <kbd>F5</kbd>로 미리 보세요.</li>
+    <li><kbd>Ctrl+Enter</kbd>를 누르면 <code>output</code> 폴더에 <a href={`${files}/output/example/atlas_0.png`}>atlas_0.png</a>와 <a href={`${files}/output/example/atlas.json`}>atlas.json</a>이 저장됩니다.</li>
+  </ol>
+  <h2>게임에서 문장 ID로 불러오기</h2>
+  <p>JSON에서 <code>menu_options</code>의 UV 좌표를 찾아 PNG에서 ‘환경 설정’ 부분만 그립니다. 문구를 바꾸거나 번역해도 같은 ID로 다시 내보내면 게임 코드를 그대로 쓸 수 있습니다.</p>
+  <p><a href={`${files}/docs/dx12-integration.md`}>DX12 연동 가이드 ↗</a> · <a href={`${files}/examples/atlas_dx12.cpp`}>C++20 예제 ↗</a></p>
+</div>
+
+<style>
+  .prose { word-break: keep-all; }
+  figure { margin: 28px 0; }
+  img { display: block; width: 100%; }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  ol { padding-left: 22px; }
+  kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font: 0.9em var(--mono); white-space: nowrap; }
+</style>

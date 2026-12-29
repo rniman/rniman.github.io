@@ -19,10 +19,21 @@ const { tool } = Astro.props;
       <div class="tags">{tool.tags.map(tag => <span>{tag}</span>)}</div>
     </header>
     <div class="actions">
-      {tool.version && <a class="button" href={`${tool.sourceUrl}/releases/download/${tool.version}/material_forge.html`}>HTML 다운로드 ↓</a>}
-      <a class={tool.version ? 'text-link' : 'button'} href={tool.sourceUrl}>소스 코드 ↗</a>
-      <a class="text-link" href={tool.version ? `${tool.sourceUrl}/blob/${tool.version}/docs/USER_GUIDE.md` : `${tool.sourceUrl}#readme`}>전체 사용 설명서 ↗</a>
+      <a class="button" href={`${tool.sourceUrl}/releases/download/${tool.version}/${tool.downloadFile}`}>{tool.downloadLabel} ↓</a>
+      <a class="text-link" href={tool.sourceUrl}>소스 코드 ↗</a>
+      <a class="text-link" href={`${tool.sourceUrl}/blob/${tool.version}/${tool.guidePath}`}>전체 사용 설명서 ↗</a>
     </div>
-    {tool.version ? <MaterialForgeDetails version={tool.version} /> : <TextExporterDetails />}
+    {tool.slug === 'text-exporter'
+      ? <TextExporterDetails version={tool.version} sourceUrl={tool.sourceUrl} />
+      : <MaterialForgeDetails version={tool.version} />}
   </article>
 </Base>
+
+<style>
+  @media (max-width: 480px) {
+    .article-heading { padding-bottom: 24px; margin-bottom: 24px; }
+    .article-heading h1 { text-wrap: balance; }
+    .actions { row-gap: 6px; justify-content: center; }
+    .actions .button { width: 100%; justify-content: center; font-size: 14px; }
+  }
+</style>
