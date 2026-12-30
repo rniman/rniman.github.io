@@ -1,6 +1,19 @@
 const textExporterVersion = 'v1.0.1';
+const learningVersion = 'v1.0.1';
 
 export const tools = [
+  {
+    slug: 'learning-app',
+    title: 'Learning App',
+    category: 'TOOL / WINDOWS',
+    description: '과목별 Markdown 문서에서 진도와 다음 과제를 읽어 보여 주는 Windows 학습 서재입니다. 수업 중에 떠오른 질문을 메모하고 Codex에서 이어서 공부할 수 있습니다.',
+    tags: ['C#', 'WPF', '.NET 10', 'Markdown'],
+    version: learningVersion,
+    sourceUrl: 'https://github.com/rniman/Learning-App',
+    downloadFile: `Learning-${learningVersion.slice(1)}-win-x64.zip`,
+    downloadLabel: 'Windows x64 ZIP 다운로드',
+    guidePath: 'Library/사용%20안내.md',
+  },
   {
     slug: 'material-forge',
     title: 'Material Forge',
@@ -25,4 +38,4 @@ export const tools = [
     downloadLabel: 'Windows ZIP 다운로드',
     guidePath: 'docs/user-guide.md',
   },
-];
+] as const;
