@@ -3,6 +3,18 @@ const learningVersion = 'v1.0.1';
 
 export const tools = [
   {
+    slug: 'planner-app',
+    title: 'Planner App',
+    category: 'TOOL / WINDOWS',
+    description: '프로젝트의 다음 작업과 수업 과제를 오늘 일정에 담는 Windows 플래너입니다. 하던 일을 멈출 때 집중 시간과 다음에 할 일을 함께 남길 수 있습니다.',
+    tags: ['C#', 'WPF', '.NET 10', 'JSON'],
+    version: 'v1.1.0',
+    sourceUrl: 'https://github.com/rniman/Planner-App',
+    downloadFile: 'Planner-win-x64-a766f66c5578.zip',
+    downloadLabel: 'Windows x64 ZIP 다운로드',
+    guidePath: 'README.md#처음-사용하기',
+  },
+  {
     slug: 'learning-app',
     title: 'Learning App',
     category: 'TOOL / WINDOWS',
