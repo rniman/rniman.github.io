@@ -1,22 +1,18 @@
 ---
+import ToolScreenshot from './ToolScreenshot.astro';
 interface Props { version: string; sourceUrl: string }
 const { version, sourceUrl } = Astro.props;
 const files = `${sourceUrl}/blob/${version}`;
-const screenshots = ['light', 'dark'].map(theme => ({
-  theme,
-  src: `/images/lab/learning-app/learning-${theme}.png`,
-}));
 ---
 <div class="prose">
   <p><a href={`${sourceUrl}/releases/tag/${version}`}>{version} 릴리스 ↗</a> · Windows x64와 <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 Desktop Runtime x64 ↗</a>가 필요합니다. Python과 Codex 없이도 서재를 사용할 수 있습니다.</p>
-  <figure>
-    {screenshots.map(({ theme, src }) => (
-      <a class={theme} href={src} aria-label="Learning App 실행 화면 원본 보기">
-        <img src={src} width="1500" height="990" alt="왼쪽 과목 목록에서 Python 기초를 선택하면 오른쪽에 진도 30%, 다음 과제 ‘반복문으로 구구단 만들기’와 수업 메모가 보입니다." />
-      </a>
-    ))}
-    <figcaption>이미지를 누르면 원본이 열립니다. 배포본에는 ‘Sample · Python 기초’만 들어 있습니다. 나머지 두 과목과 메모는 예시로 추가했습니다.</figcaption>
-  </figure>
+  <ToolScreenshot
+    name="Learning App" srcPrefix="/images/lab/learning-app/learning"
+    width={1500} height={990}
+    alt="왼쪽 과목 목록에서 Python 기초를 선택하면 오른쪽에 진도 30%, 다음 과제 ‘반복문으로 구구단 만들기’와 수업 메모가 보입니다."
+  >
+    배포본에는 ‘Sample · Python 기초’만 들어 있습니다. 나머지 두 과목과 메모는 예시로 추가했습니다.
+  </ToolScreenshot>
 
   <h2>Python 기초에서 다음 과제 확인하기</h2>
   <ol>
@@ -36,12 +32,6 @@ const screenshots = ['light', 'dark'].map(theme => ({
 
 <style>
   .prose { word-break: keep-all; }
-  figure { margin: 28px 0; }
-  .light, .dark { display: block; cursor: zoom-in; }
-  .dark, :global([data-theme="dark"]) .light { display: none; }
-  :global([data-theme="dark"]) .dark { display: block; }
-  img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
-  figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
   ol { padding-left: 22px; }
   kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font: 0.9em var(--mono); }
 </style>

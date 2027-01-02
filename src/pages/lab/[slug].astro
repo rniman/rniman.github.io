@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PlannerAppDetails from '../../components/PlannerAppDetails.astro';
 import LearningAppDetails from '../../components/LearningAppDetails.astro';
 import TextExporterDetails from '../../components/TextExporterDetails.astro';
 import MaterialForgeDetails from '../../components/MaterialForgeDetails.astro';
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 interface Props { tool: (typeof tools)[number] }
 const { tool } = Astro.props;
 const Details = {
+  'planner-app': PlannerAppDetails,
   'learning-app': LearningAppDetails,
   'material-forge': MaterialForgeDetails,
   'text-exporter': TextExporterDetails,

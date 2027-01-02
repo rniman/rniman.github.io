@@ -1,0 +1,28 @@
+---
+interface Props {
+  name: string;
+  srcPrefix: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+const { name, srcPrefix, width, height, alt } = Astro.props;
+const screenshots = ['light', 'dark'].map(theme => ({ theme, src: `${srcPrefix}-${theme}.png` }));
+---
+<figure>
+  {screenshots.map(({ theme, src }) => (
+    <a class={theme} href={src} aria-label={`${name} 실행 화면 원본 보기`}>
+      <img src={src} width={width} height={height} alt={alt} loading="lazy" />
+    </a>
+  ))}
+  <figcaption>이미지를 누르면 원본이 열립니다. <slot /></figcaption>
+</figure>
+
+<style>
+  figure { margin: 28px 0; }
+  .light, .dark { display: block; cursor: zoom-in; }
+  .dark, :global([data-theme="dark"]) .light { display: none; }
+  :global([data-theme="dark"]) .dark { display: block; }
+  img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+</style>
